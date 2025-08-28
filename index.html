@@ -1,0 +1,903 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人作品集</title>
+    <!-- 引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    
+    <!-- 配置Tailwind自定义颜色和字体 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        chonghufu: '#10B981',
+                        houpu: '#F59E0B',
+                        bazhuayu: '#8B5CF6',
+                        haitun: '#EC4899',
+                        dark: '#1F2937',
+                        light: '#F3F4F6'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <!-- 自定义工具类 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .transition-custom {
+                transition: all 0.3s ease-in-out;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+    <!-- 导航栏 -->
+    <header class="fixed w-full bg-white/90 backdrop-blur-sm shadow-sm z-50 transition-custom">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-primary">
+                <span class="text-dark">我的</span>作品集
+            </a>
+            
+            <!-- 桌面导航 -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="#works" class="font-medium hover:text-primary transition-custom">作品展示</a>
+            </nav>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="menuBtn" class="md:hidden text-gray-700 focus:outline-none">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-3 flex flex-col space-y-3">
+                <a href="#works" class="py-2 font-medium hover:text-primary transition-custom">作品展示</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-20">
+        <!-- 作品展示部分 -->
+        <section id="works" class="py-16 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6 text-dark">作品展示</h2>
+                    <div class="w-20 h-1 bg-primary mx-auto mb-8 rounded-full"></div>
+                    <p class="text-gray-600 max-w-2xl mx-auto">浏览我的项目作品，点击查看详情了解更多信息</p>
+                </div>
+
+                <!-- 宠互服公司作品 -->
+                <div class="mb-16">
+                    <h3 class="text-2xl font-bold mb-6 text-chonghufu">宠互服</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- 宠互服作品 1 -->
+                        <div class="work-item bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-custom">
+                            <div class="p-6">
+                                <div class="flex justify-between items-start mb-3">
+                                    <span class="text-xs font-semibold bg-green-100 text-chonghufu px-3 py-1 rounded-full">宠互服</span>
+                                    <span class="text-xs text-gray-500">2023</span>
+                                </div>
+                                <h3 class="text-xl font-bold mb-2 text-dark">宠物服务平台</h3>
+                                <p class="text-gray-600 text-sm mb-4">
+                                    开发集宠物医疗、美容、寄养于一体的综合性服务平台，为宠物主人提供便捷的服务预约与管理功能。
+                                </p>
+                                <div class="flex justify-between items-center pt-4 border-t border-gray-100">
+                                    <span class="text-sm text-gray-500">服务平台</span>
+                                    <button class="view-work-details text-primary hover:text-primary/80 font-medium text-sm transition-custom" data-work-id="1">
+                                        查看详情 <i class="fa fa-arrow-right ml-1"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 厚朴公司作品 -->
+                <div class="mb-16">
+                    <h3 class="text-2xl font-bold mb-6 text-houpu">厚朴</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- 厚朴作品 1 -->
+                        <div class="work-item bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-custom">
+                            <div class="p-6">
+                                <div class="flex justify-between items-start mb-3">
+                                    <span class="text-xs font-semibold bg-amber-100 text-houpu px-3 py-1 rounded-full">厚朴</span>
+                                    <span class="text-xs text-gray-500">2023</span>
+                                </div>
+                                <h3 class="text-xl font-bold mb-2 text-dark">隐私号呼叫系统</h3>
+                                <p class="text-gray-600 text-sm mb-4">
+                                    基于通讯项目流程开发的隐私保护通话系统，实现AXB业务流程与隐私保护通话底层逻辑研发。
+                                </p>
+                                <div class="flex justify-between items-center pt-4 border-t border-gray-100">
+                                    <span class="text-sm text-gray-500">通讯系统</span>
+                                    <button class="view-work-details text-primary hover:text-primary/80 font-medium text-sm transition-custom" data-work-id="2">
+                                        查看详情 <i class="fa fa-arrow-right ml-1"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 厚朴作品 2 -->
+                        <div class="work-item bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-custom">
+                            <div class="p-6">
+                                <div class="flex justify-between items-start mb-3">
+                                    <span class="text-xs font-semibold bg-amber-100 text-houpu px-3 py-1 rounded-full">厚朴</span>
+                                    <span class="text-xs text-gray-500">2023</span>
+                                </div>
+                                <h3 class="text-xl font-bold mb-2 text-dark">厚朴官网</h3>
+                                <p class="text-gray-600 text-sm mb-4">
+                                    厚朴健康官方网站开发，展示企业形象、产品服务与健康资讯，提供用户友好的浏览体验。
+                                </p>
+                                <div class="flex justify-between items-center pt-4 border-t border-gray-100">
+                                    <span class="text-sm text-gray-500">企业官网</span>
+                                    <button class="view-work-details text-primary hover:text-primary/80 font-medium text-sm transition-custom" data-work-id="3">
+                                        查看详情 <i class="fa fa-arrow-right ml-1"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 厚朴作品 3 -->
+                        <div class="work-item bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-custom">
+                            <div class="p-6">
+                                <div class="flex justify-between items-start mb-3">
+                                    <span class="text-xs font-semibold bg-amber-100 text-houpu px-3 py-1 rounded-full">厚朴</span>
+                                    <span class="text-xs text-gray-500">2022</span>
+                                </div>
+                                <h3 class="text-xl font-bold mb-2 text-dark">呼叫通话质检系统</h3>
+                                <p class="text-gray-600 text-sm mb-4">
+                                    开发呼叫通话质检系统，实现质检规则配置、质检模型创建与通话质量自动检测功能。
+                                </p>
+                                <div class="flex justify-between items-center pt-4 border-t border-gray-100">
+                                    <span class="text-sm text-gray-500">质检系统</span>
+                                    <button class="view-work-details text-primary hover:text-primary/80 font-medium text-sm transition-custom" data-work-id="4">
+                                        查看详情 <i class="fa fa-arrow-right ml-1"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 厚朴作品 4 -->
+                        <div class="work-item bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-custom">
+                            <div class="p-6">
+                                <div class="flex justify-between items-start mb-3">
+                                    <span class="text-xs font-semibold bg-amber-100 text-houpu px-3 py-1 rounded-full">厚朴</span>
+                                    <span class="text-xs text-gray-500">2022</span>
+                                </div>
+                                <h3 class="text-xl font-bold mb-2 text-dark">CRM客户管理系统</h3>
+                                <p class="text-gray-600 text-sm mb-4">
+                                    客户关系管理系统开发，实现客户信息管理、客户详情查看与一键拨号等功能，提升客户服务效率。
+                                </p>
+                                <div class="flex justify-between items-center pt-4 border-t border-gray-100">
+                                    <span class="text-sm text-gray-500">管理系统</span>
+                                    <button class="view-work-details text-primary hover:text-primary/80 font-medium text-sm transition-custom" data-work-id="5">
+                                        查看详情 <i class="fa fa-arrow-right ml-1"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 八爪鱼公司作品 -->
+                <div class="mb-16">
+                    <h3 class="text-2xl font-bold mb-6 text-bazhuayu">八爪鱼</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- 八爪鱼作品 1 -->
+                        <div class="work-item bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-custom">
+                            <div class="p-6">
+                                <div class="flex justify-between items-start mb-3">
+                                    <span class="text-xs font-semibold bg-purple-100 text-bazhuayu px-3 py-1 rounded-full">八爪鱼</span>
+                                    <span class="text-xs text-gray-500">2023</span>
+                                </div>
+                                <h3 class="text-xl font-bold mb-2 text-dark">数据采集需求文档</h3>
+                                <p class="text-gray-600 text-sm mb-4">
+                                    详细的数据采集需求分析文档，包含数据来源、采集频率、字段定义与数据处理流程等内容。
+                                </p>
+                                <div class="flex justify-between items-center pt-4 border-t border-gray-100">
+                                    <span class="text-sm text-gray-500">需求文档</span>
+                                    <button class="view-work-details text-primary hover:text-primary/80 font-medium text-sm transition-custom" data-work-id="6">
+                                        查看详情 <i class="fa fa-arrow-right ml-1"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 八爪鱼作品 2 -->
+                        <div class="work-item bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-custom">
+                            <div class="p-6">
+                                <div class="flex justify-between items-start mb-3">
+                                    <span class="text-xs font-semibold bg-purple-100 text-bazhuayu px-3 py-1 rounded-full">八爪鱼</span>
+                                    <span class="text-xs text-gray-500">2022</span>
+                                </div>
+                                <h3 class="text-xl font-bold mb-2 text-dark">客户档案（重构）</h3>
+                                <p class="text-gray-600 text-sm mb-4">
+                                    客户档案系统重构项目，优化数据结构与界面设计，提升客户信息管理效率与用户体验。
+                                </p>
+                                <div class="flex justify-between items-center pt-4 border-t border-gray-100">
+                                    <span class="text-sm text-gray-500">系统重构</span>
+                                    <button class="view-work-details text-primary hover:text-primary/80 font-medium text-sm transition-custom" data-work-id="7">
+                                        查看详情 <i class="fa fa-arrow-right ml-1"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 海豚大数据公司作品 -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 text-haitun">海豚大数据</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- 海豚大数据作品 1 -->
+                        <div class="work-item bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-custom">
+                            <div class="p-6">
+                                <div class="flex justify-between items-start mb-3">
+                                    <span class="text-xs font-semibold bg-pink-100 text-haitun px-3 py-1 rounded-full">海豚大数据</span>
+                                    <span class="text-xs text-gray-500">2023</span>
+                                </div>
+                                <h3 class="text-xl font-bold mb-2 text-dark">驾培SaaS系统</h3>
+                                <p class="text-gray-600 text-sm mb-4">
+                                    为驾驶培训行业开发的SaaS系统，实现学员管理、课程安排、教练管理与考试预约等功能。
+                                </p>
+                                <div class="flex justify-between items-center pt-4 border-t border-gray-100">
+                                    <span class="text-sm text-gray-500">SaaS系统</span>
+                                    <button class="view-work-details text-primary hover:text-primary/80 font-medium text-sm transition-custom" data-work-id="8">
+                                        查看详情 <i class="fa fa-arrow-right ml-1"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 海豚大数据作品 2 -->
+                        <div class="work-item bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-custom">
+                            <div class="p-6">
+                                <div class="flex justify-between items-start mb-3">
+                                    <span class="text-xs font-semibold bg-pink-100 text-haitun px-3 py-1 rounded-full">海豚大数据</span>
+                                    <span class="text-xs text-gray-500">2022</span>
+                                </div>
+                                <h3 class="text-xl font-bold mb-2 text-dark">保障包SaaS系统0-1</h3>
+                                <p class="text-gray-600 text-sm mb-4">
+                                    保障包SaaS系统从0到1的设计与实现，包含订单管理、售后服务管理、退款申请管理等核心功能模块。
+                                </p>
+                                <div class="flex justify-between items-center pt-4 border-t border-gray-100">
+                                    <span class="text-sm text-gray-500">SaaS系统</span>
+                                    <button class="view-work-details text-primary hover:text-primary/80 font-medium text-sm transition-custom" data-work-id="9">
+                                        查看详情 <i class="fa fa-arrow-right ml-1"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 海豚大数据作品 3 -->
+                        <div class="work-item bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-custom">
+                            <div class="p-6">
+                                <div class="flex justify-between items-start mb-3">
+                                    <span class="text-xs font-semibold bg-pink-100 text-haitun px-3 py-1 rounded-full">海豚大数据</span>
+                                    <span class="text-xs text-gray-500">2021</span>
+                                </div>
+                                <h3 class="text-xl font-bold mb-2 text-dark">保障包SaaS系统1-10</h3>
+                                <p class="text-gray-600 text-sm mb-4">
+                                    保障包SaaS系统从1到10的版本迭代与功能完善，包含供应商退款财务逻辑、电子授权书等高级功能。
+                                </p>
+                                <div class="flex justify-between items-center pt-4 border-t border-gray-100">
+                                    <span class="text-sm text-gray-500">SaaS系统</span>
+                                    <button class="view-work-details text-primary hover:text-primary/80 font-medium text-sm transition-custom" data-work-id="10">
+                                        查看详情 <i class="fa fa-arrow-right ml-1"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 作品详情页 -->
+        <section id="workDetail" class="py-16 bg-white hidden">
+            <div class="container mx-auto px-4">
+                <button id="backToList" class="mb-8 inline-flex items-center text-primary hover:text-primary/80 font-medium transition-custom">
+                    <i class="fa fa-arrow-left mr-2"></i> 返回作品列表
+                </button>
+                
+                <div class="max-w-4xl mx-auto">
+                    <div id="detailHeader" class="mb-8">
+                        <div class="mb-2 flex items-center space-x-2">
+                            <span id="detailCompany" class="text-xs font-semibold bg-gray-100 text-gray-600 px-3 py-1 rounded-full">公司</span>
+                        </div>
+                        <h2 id="detailTitle" class="text-3xl md:text-4xl font-bold mb-4 text-dark">作品标题</h2>
+                        <span id="detailType" class="text-sm text-gray-500">项目类型</span>
+                    </div>
+                    
+                    <div id="detailDescription" class="text-gray-600 mb-8">
+                        <!-- 作品描述将通过JS填充 -->
+                    </div>
+                    
+                    <!-- 图片展示区域 -->
+                    <div id="imagesSection" class="mb-8 hidden">
+                        <h3 class="text-xl font-bold mb-6 text-dark">项目图片</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8" id="detailImages">
+                            <!-- 作品图片将通过JS填充 -->
+                        </div>
+                    </div>
+                    
+                    <!-- 文档展示区域 -->
+                    <div id="documentsSection" class="mb-8 hidden">
+                        <h3 class="text-xl font-bold mb-6 text-dark">相关文档</h3>
+                        <div class="space-y-4" id="detailDocuments">
+                            <!-- 文档链接将通过JS填充 -->
+                        </div>
+                    </div>
+                    
+                    <!-- 外部链接按钮 -->
+                    <a id="detailLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-lg transition-custom hidden">
+                        访问外部链接 <i class="fa fa-external-link ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <p class="mb-4">© 2023 我的作品集. 保留所有权利.</p>
+                <div class="flex justify-center space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white transition-custom">
+                        <i class="fa fa-github text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-custom">
+                        <i class="fa fa-linkedin text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-custom">
+                        <i class="fa fa-dribbble text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 图片查看器模态框（用于放大图片） -->
+    <div id="imageViewer" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4">
+        <button id="closeViewer" class="absolute top-6 right-6 text-white text-3xl hover:text-gray-300 transition-custom">
+            <i class="fa fa-times"></i>
+        </button>
+        <div class="max-w-6xl w-full max-h-[90vh] flex items-center justify-center">
+            <div id="imageContainer" class="relative cursor-zoom-in">
+                <img id="currentImage" src="" alt="作品图片" class="max-w-full max-h-[90vh] object-contain transition-transform duration-200">
+            </div>
+        </div>
+        <div class="absolute bottom-6 left-0 right-0 flex justify-center space-x-4 text-white">
+            <button id="zoomOutBtn" class="px-4 py-2 bg-black/50 hover:bg-black/70 rounded-full transition-custom">
+                <i class="fa fa-search-minus mr-2"></i>缩小
+            </button>
+            <button id="zoomResetBtn" class="px-4 py-2 bg-black/50 hover:bg-black/70 rounded-full transition-custom">
+                <i class="fa fa-refresh mr-2"></i>重置
+            </button>
+            <button id="zoomInBtn" class="px-4 py-2 bg-black/50 hover:bg-black/70 rounded-full transition-custom">
+                <i class="fa fa-search-plus mr-2"></i>放大
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // 作品数据 - 完整配置
+        const worksData = [
+            // 宠互服公司作品
+            {
+                id: 1,
+                name: "宠物服务平台",
+                company: "宠互服",
+                category: "chonghufu",
+                type: "服务平台",
+                description: "宠物B2B2C平台，此份作品为宠物小程序的个人中心，可以通过外部链接进入演示查看详情。",
+                
+                images: [
+                    "图片/宠物服务平台/小程序—个人中心.png"
+                ],
+                externalLink: "https://modao.cc/proto/ln2H3snJt1pih8RtGpJOnk/sharing?view_mode=read_only&screen=rbpUNSiUoBhgTzKSh",
+                documents: []
+            },
+            
+            // 厚朴公司作品 
+            {
+                id: 2,
+                name: "隐私号呼叫流程",
+                company: "厚朴",
+                category: "houpu",
+                type: "通讯系统",
+                description: "此作品展示了隐私呼叫的底层逻辑，两张流程图分别为技术和运营商用的。",
+                
+                images: [
+                    "图片/隐私号呼叫流程/AXB业务流程—运营商版.png",
+                    "图片/隐私号呼叫流程/隐私保护通话底层逻辑（研发）.png"
+                ],
+                externalLink: "",
+                documents: []
+            },
+            {
+                id: 3,
+                name: "厚朴官网",
+                company: "厚朴",
+                category: "houpu",
+                type: "企业官网",
+                description: "官网链接：https://www.51hope.com/home",
+                
+                images: [
+                    "图片/厚朴官网/官网—厚朴官网首页.png"
+                ],
+                externalLink: "",
+                documents: []
+            },
+            {
+                id: 4,
+                name: "呼叫通话质检系统",
+                company: "厚朴",
+                category: "houpu",
+                type: "质检系统",
+                description: "展示了质检系统其中的两个页面以及页面逻辑，实现了与或非得简单质检逻辑，其中运用了语音转文本技术，采购的北京一家供应商。",
+                
+                images: [
+                    "图片/呼叫通话质检系统/质检系统—创建质检模型1.png",
+                    "图片/呼叫通话质检系统/质检系统—添加质检规则.png"
+                ],
+                externalLink: "",
+                documents: []
+            },
+            {
+                id: 5,
+                name: "CRM客户管理系统",
+                company: "厚朴",
+                category: "houpu",
+                type: "管理系统",
+                description: "展示了CRM其中几个页面，CRM做了移动端和桌面端，该项目核心为呼叫板块，结合了呼叫加质检加ASR（语音转文字）能力，给到的两个页面能作为代表展示出来。",
+                
+                images: [
+                    "图片/CRM客户管理系统/CRM—客户详情.png",
+                    "图片/CRM客户管理系统/CRM—拨打电话.png",
+                    "图片/CRM客户管理系统/CRM移动端-客户-客户详情.png"
+                ],
+                externalLink: "",
+                documents: []
+            },
+            
+            // 八爪鱼公司作品 
+            {
+                id: 6,
+                name: "数据采集需求文档",
+                company: "八爪鱼",
+                category: "bazhuayu",
+                type: "需求文档",
+                description: "详细的数据采集需求分析文档，包含数据来源、采集频率、字段定义与数据处理流程等内容。文档系统分析了业务需求与数据应用场景，明确了数据采集范围与格式要求，制定了数据质量评估标准与采集方案，为技术实现提供了详细依据。",
+                images: [],
+                externalLink: "https://hmxdrv280p.feishu.cn/docx/doxcnE9e5x2ghCgKfcejEgX35eb?from=from_copylink",
+                documents: [
+                    {name: "数据采集需求文档完整版", url: "https://hmxdrv280p.feishu.cn/docx/doxcnE9e5x2ghCgKfcejEgX35eb?from=from_copylink"}
+                ]
+            },
+            {
+                id: 7,
+                name: "客户档案（重构）",
+                company: "八爪鱼",
+                category: "bazhuayu",
+                type: "系统重构",
+                description: "此重构花了两个研发团队共计4名后端8名前端，用时3个月时间完成，此版客户档案作为产品中庞大数据的载体，将数据定位到人身上，用大量规则将同一个人的不同渠道数据关联起来。",
+                
+                images: [],
+                externalLink: "https://hmxdrv280p.feishu.cn/docx/doxcndpvB1fdDArZj0GOzLhxBjf?from=from_copylink",
+                documents: [
+                    {name: "客户档案重构方案", url: "https://hmxdrv280p.feishu.cn/docx/doxcndpvB1fdDArZj0GOzLhxBjf?from=from_copylink"}
+                ]
+            },
+            
+            // 海豚大数据公司作品 
+            {
+                id: 8,
+                name: "驾培SaaS系统",
+                company: "海豚大数据",
+                category: "haitun",
+                type: "SaaS系统",
+                description: "展示内容为驾培的一些技术壁垒的部分设计内容。",
+                
+                images: [
+                    "图片/驾培SaaS系统/版本设计明细.jpg",
+                    "图片/驾培SaaS系统/经纪驾培SaaS-应合规要求修改下单流程.png",
+                    "图片/驾培SaaS系统/经纪驾培SaaS-快速理赔.png",
+                    "图片/驾培SaaS系统/经纪驾培SaaS-新方案上架.png",
+                    "图片/驾培SaaS系统/经纪驾培SaaS-核心功能122抓取逻辑梳理.png",
+                    "图片/驾培SaaS系统/经纪驾培SaaS-电子授权书.png"
+                ],
+                externalLink: "",
+                documents: []
+            },
+            {
+                id: 9,
+                name: "保障包SaaS系统0-1",
+                company: "海豚大数据",
+                category: "haitun",
+                type: "SaaS系统",
+                description: "从零到一搭建出的一套复杂电商+保险+服务的电商SaaS系统，在符合银保监规定的前提下引入保险内容，前后总计30多个菜单，几百个设计页面。设计用时2个月，研发团队20几号人用时4个月落地的系统。",
+                
+                images: [
+                    "图片/保障包SaaS系统0-1/全包班saas-订单管理.png",
+                    "图片/保障包SaaS系统0-1/全包班业务流程（粗）.png",
+                    "图片/保障包SaaS系统0-1/全包班管理后台-售后服务管理.png",
+                    "图片/保障包SaaS系统0-1/全包班管理后台-退款申请管理.png",
+                    "图片/保障包SaaS系统0-1/售后流程（包括打款）.png",
+                    "图片/保障包SaaS系统0-1/版本及变更记录.png",
+                    "图片/保障包SaaS系统0-1/订单状态及说明.png",
+                    "图片/保障包SaaS系统0-1/财务中心-支付管理（大数据）.png",
+                    "图片/保障包SaaS系统0-1/财务中心-退款接口-微信原路退款.png"
+                ],
+                externalLink: "",
+                documents: []
+            },
+            {
+                id: 10,
+                name: "保障包SaaS系统1-10",
+                company: "海豚大数据",
+                category: "haitun",
+                type: "SaaS系统",
+                description: "展示了保障包项目满足业务前提下的核心功能设计，同样是摘取了部分页面。",
+                
+                images: [
+                    "图片/保障包SaaS系统1-10/V1.3 供应商退款财务逻辑.png",
+                    "图片/保障包SaaS系统1-10/V1.4 电子授权书交互原型.png",
+                    "图片/保障包SaaS系统1-10/V1.4 电子授权书时序图和流程图.png",
+                    "图片/保障包SaaS系统1-10/V1.5 财务中心-售后（wb）统计.png",
+                    "图片/保障包SaaS系统1-10/V1.5 财务赔付统计页面.png",
+                    "图片/保障包SaaS系统1-10/V1.6 全包班SaaS-账户管理.png",
+                    "图片/保障包SaaS系统1-10/V1.7 全包班SaaS-智能售后.png",
+                    "图片/保障包SaaS系统1-10/V1.7 全包班SaaS-账户管理（动态面板交互）.png"
+                ],
+                externalLink: "",
+                documents: []
+            }
+        ];
+
+        // DOM元素
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const workListSection = document.getElementById('works');
+        const workDetailSection = document.getElementById('workDetail');
+        const backToListBtn = document.getElementById('backToList');
+        const viewDetailBtns = document.querySelectorAll('.view-work-details');
+        const imageViewer = document.getElementById('imageViewer');
+        const currentImage = document.getElementById('currentImage');
+        const closeViewer = document.getElementById('closeViewer');
+        const imagesSection = document.getElementById('imagesSection');
+        const documentsSection = document.getElementById('documentsSection');
+        const detailLink = document.getElementById('detailLink');
+        
+        // 当前查看的图片
+        let currentImageSrc = '';
+
+        // 移动端菜单切换
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 查看作品详情 - 修复了此部分的事件绑定
+        viewDetailBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const workId = parseInt(btn.getAttribute('data-work-id'));
+                const work = worksData.find(w => w.id === workId);
+                
+                if (work) {
+                    // 填充详情页数据
+                    document.getElementById('detailTitle').textContent = work.name;
+                    document.getElementById('detailCompany').textContent = work.company;
+                    document.getElementById('detailType').textContent = work.type;
+                    
+                    // 检查是否有外部链接，如果有则在描述中添加链接
+                    let descriptionWithLink = work.description;
+                    const shouldHideExternalLink = ['客户档案（重构）', '数据采集需求文档'].includes(work.name);
+                    
+                    if (work.externalLink && work.externalLink.trim() !== '' && !shouldHideExternalLink) {
+                        // 为宠物服务平台添加特殊处理，显示链接文本
+                        if (work.id === 1) {
+                            descriptionWithLink += `\n\n<a href="${work.externalLink}" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">点击查看演示原型</a>`;
+                        } else {
+                            descriptionWithLink += `\n\n<a href="${work.externalLink}" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">外部链接</a>`;
+                        }
+                    }
+                    
+                    document.getElementById('detailDescription').innerHTML = descriptionWithLink;
+                    
+                    // 设置公司标签颜色
+                    const companyTag = document.getElementById('detailCompany');
+                    companyTag.className = ''; // 清除现有类
+                    
+                    switch(work.category) {
+                        case 'chonghufu':
+                            companyTag.className = 'text-xs font-semibold bg-green-100 text-chonghufu px-3 py-1 rounded-full';
+                            break;
+                        case 'houpu':
+                            companyTag.className = 'text-xs font-semibold bg-amber-100 text-houpu px-3 py-1 rounded-full';
+                            break;
+                        case 'bazhuayu':
+                            companyTag.className = 'text-xs font-semibold bg-purple-100 text-bazhuayu px-3 py-1 rounded-full';
+                            break;
+                        case 'haitun':
+                            companyTag.className = 'text-xs font-semibold bg-pink-100 text-haitun px-3 py-1 rounded-full';
+                            break;
+                        default:
+                            companyTag.className = 'text-xs font-semibold bg-gray-100 text-gray-600 px-3 py-1 rounded-full';
+                    }
+                    
+                    // 处理图片展示
+                    const imagesContainer = document.getElementById('detailImages');
+                    imagesContainer.innerHTML = '';
+                    
+                    if (work.images.length > 0) {
+                        imagesSection.classList.remove('hidden');
+                        work.images.forEach((imgSrc, index) => {
+                            const imgDiv = document.createElement('div');
+                            imgDiv.className = 'overflow-hidden rounded-lg border border-gray-100 cursor-pointer hover:shadow-md transition-custom';
+                            
+                            const img = document.createElement('img');
+                            img.src = imgSrc;
+                            img.alt = `${work.name} 图片 ${index + 1}`;
+                            img.className = 'w-full h-64 object-cover transition-transform duration-500 hover:scale-105';
+                            img.addEventListener('click', () => {
+                                currentImageSrc = imgSrc;
+                                openImageViewer();
+                            });
+                            
+                            imgDiv.appendChild(img);
+                            imagesContainer.appendChild(imgDiv);
+                        });
+                    } else {
+                        imagesSection.classList.add('hidden');
+                    }
+                    
+                    // 处理文档展示
+                    const documentsContainer = document.getElementById('detailDocuments');
+                    documentsContainer.innerHTML = '';
+                    
+                    if (work.documents.length > 0) {
+                        documentsSection.classList.remove('hidden');
+                        work.documents.forEach((doc, index) => {
+                            const docLink = document.createElement('a');
+                            docLink.href = doc.url;
+                            docLink.target = '_blank';
+                            docLink.rel = 'noopener noreferrer';
+                            
+                            // 基础样式
+                            let docClassName = 'flex items-center p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-custom';
+                            
+                            // 检查是否需要将文档名改为蓝色（客户档案（重构）和数据采集需求文档）
+                            const shouldUseBlueColor = ['客户档案（重构）', '数据采集需求文档'].includes(work.name);
+                            
+                            if (shouldUseBlueColor) {
+                                docLink.innerHTML = `
+                                    <i class="fa fa-file-pdf-o text-red-500 mr-3 text-xl"></i>
+                                    <span style="color: blue;">${doc.name}</span>
+                                    <i class="fa fa-external-link ml-auto text-gray-400"></i>
+                                `;
+                            } else {
+                                docLink.innerHTML = `
+                                    <i class="fa fa-file-pdf-o text-red-500 mr-3 text-xl"></i>
+                                    <span>${doc.name}</span>
+                                    <i class="fa fa-external-link ml-auto text-gray-400"></i>
+                                `;
+                            }
+                            
+                            docLink.className = docClassName;
+                            documentsContainer.appendChild(docLink);
+                        });
+                    } else {
+                        documentsSection.classList.add('hidden');
+                    }
+                    
+                    // 隐藏外部链接按钮，已通过描述区域直接显示链接文本
+                    detailLink.classList.add('hidden');
+                    
+                    // 显示详情页，隐藏列表页
+                    workListSection.classList.add('hidden');
+                    workDetailSection.classList.remove('hidden');
+                    
+                    // 滚动到顶部
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // 返回作品列表
+        backToListBtn.addEventListener('click', () => {
+            workDetailSection.classList.add('hidden');
+            workListSection.classList.remove('hidden');
+        });
+
+        // 图片缩放相关变量
+        let scale = 1;
+        let lastX = 0;
+        let lastY = 0;
+        let isDragging = false;
+        const imageContainer = document.getElementById('imageContainer');
+        const zoomInBtn = document.getElementById('zoomInBtn');
+        const zoomOutBtn = document.getElementById('zoomOutBtn');
+        const zoomResetBtn = document.getElementById('zoomResetBtn');
+
+        // 打开图片查看器
+        function openImageViewer() {
+            // 重置缩放和位置
+            scale = 1;
+            updateImageTransform();
+            currentImage.style.cursor = 'zoom-in';
+            
+            currentImage.src = currentImageSrc;
+            imageViewer.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // 更新图片缩放和位置
+        function updateImageTransform() {
+            currentImage.style.transform = `scale(${scale})`;
+            
+            // 根据缩放状态改变鼠标样式
+            if (scale > 1) {
+                currentImage.style.cursor = 'grab';
+            } else {
+                currentImage.style.cursor = 'zoom-in';
+            }
+        }
+
+        // 放大图片
+        function zoomIn() {
+            if (scale < 4) {  // 最大放大4倍
+                scale += 0.2;
+                updateImageTransform();
+            }
+        }
+
+        // 缩小图片
+        function zoomOut() {
+            if (scale > 0.4) {  // 最小缩小到0.4倍
+                scale -= 0.2;
+                updateImageTransform();
+            }
+        }
+
+        // 重置图片
+        function zoomReset() {
+            scale = 1;
+            updateImageTransform();
+        }
+
+        // 关闭图片查看器
+        closeViewer.addEventListener('click', () => {
+            imageViewer.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        });
+
+        // 点击图片查看器背景关闭
+        imageViewer.addEventListener('click', (e) => {
+            if (e.target === imageViewer) {
+                imageViewer.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // 缩放按钮事件
+        zoomInBtn.addEventListener('click', zoomIn);
+        zoomOutBtn.addEventListener('click', zoomOut);
+        zoomResetBtn.addEventListener('click', zoomReset);
+
+        // 鼠标滚轮缩放
+        currentImage.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            
+            // 确定鼠标位置相对于图片中心的位置
+            const rect = currentImage.getBoundingClientRect();
+            const mouseX = e.clientX - rect.left - rect.width / 2;
+            const mouseY = e.clientY - rect.top - rect.height / 2;
+            
+            // 保存当前缩放比例
+            const currentScale = scale;
+            
+            // 根据滚轮方向缩放
+            if (e.deltaY < 0) {
+                zoomIn();
+            } else {
+                zoomOut();
+            }
+        });
+
+        // 鼠标拖动功能
+        currentImage.addEventListener('mousedown', (e) => {
+            if (scale > 1) {  // 只有在放大状态下才能拖动
+                isDragging = true;
+                lastX = e.clientX;
+                lastY = e.clientY;
+                currentImage.style.cursor = 'grabbing';
+            }
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            
+            const deltaX = e.clientX - lastX;
+            const deltaY = e.clientY - lastY;
+            
+            // 计算当前transform的值
+            const transform = window.getComputedStyle(currentImage).getPropertyValue('transform');
+            const matrix = new DOMMatrix(transform);
+            
+            // 应用新的位移
+            matrix.e += deltaX;
+            matrix.f += deltaY;
+            
+            currentImage.style.transform = matrix.toString();
+            
+            lastX = e.clientX;
+            lastY = e.clientY;
+        });
+
+        document.addEventListener('mouseup', () => {
+            isDragging = false;
+            if (scale > 1) {
+                currentImage.style.cursor = 'grab';
+            } else {
+                currentImage.style.cursor = 'zoom-in';
+            }
+        });
+
+        // 双击放大/重置
+        currentImage.addEventListener('dblclick', () => {
+            if (scale === 1) {
+                scale = 2;  // 双击直接放大到2倍
+            } else {
+                scale = 1;  // 再次双击重置
+            }
+            updateImageTransform();
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                // 关闭移动菜单
+                mobileMenu.classList.add('hidden');
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // 滚动时导航栏效果
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('py-2', 'shadow');
+                header.classList.remove('py-4');
+            } else {
+                header.classList.add('py-4');
+                header.classList.remove('py-2', 'shadow');
+            }
+        });
+    </script>
+    </body></html>
